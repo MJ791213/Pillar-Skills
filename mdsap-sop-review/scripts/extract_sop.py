@@ -27,7 +27,7 @@ from docx.oxml.ns import qn  # noqa: E402
 
 def parse_file_name(path):
     stem = Path(path).stem
-    doc_id = sx.DOC_ID_RE.search(stem)
+    doc_id = sx.DOC_ID_RE.search(stem.replace("_", " "))
     rev = re.search(r"(?i)\brev(?:ision)?[\s._-]*([A-Za-z]{1,2}|\d{1,3})\b", stem)
     return {"file_name": Path(path).name,
             "document_id": doc_id.group(1) if doc_id else None,
@@ -153,8 +153,9 @@ def auto_checks(name, hf, hist):
     else:
         add("header revision = latest revision history entry", "REVIEW",
             f"no revision readable in header text; history latest {hist['latest_revision']}")
-    if any(h["field_codes"] for h in headers):
-        codes = sorted({c for h in headers for c in h["field_codes"]})
+    codes = sorted({c for h in headers for c in h["field_codes"]
+                    if not re.match(r"(?i)\s*(PAGE|NUMPAGES|SECTIONPAGES)\b", c)})
+    if codes:
         add("header fields", "REVIEW", "header holds field codes " + "; ".join(codes)
             + " - a revision held in a field or document property is not changed by a text edit")
     return checks

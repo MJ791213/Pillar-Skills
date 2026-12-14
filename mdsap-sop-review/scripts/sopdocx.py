@@ -11,7 +11,7 @@ W_TR, W_TC, W_DEL, W_INS = (qn(f"w:{t}") for t in ("tr", "tc", "del", "ins"))
 HEADER_REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/header"
 FOOTER_REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer"
 
-DOC_ID_RE = re.compile(r"\b([A-Z]{2,5}-\d{3,6})\b")
+DOC_ID_RE = re.compile(r"\b((?:[A-Z]{2,5}|Form)-\d+(?:\.\d+)*(?:-\d+)?)\b")
 REV_RE = re.compile(r"\b(Rev(?:ision)?\.?\s*(?:No\.?|Number|#)?\s*:?\s*)([A-Za-z]{1,2}|\d{1,3}(?:\.\d+)?)\b")
 
 
@@ -116,7 +116,7 @@ def classify_history_columns(header_row):
             cols["revision"] = c
         elif re.search(r"date", t) and "date" not in cols:
             cols["date"] = c
-        elif re.search(r"author|originator|prepared|initiat|owner|by\b", t) and "author" not in cols:
+        elif re.search(r"author|originator|prepared|initiat|owner|name|by\b", t) and "author" not in cols:
             cols["author"] = c
         elif re.search(r"dcr|dco|\bco\b|ecn|eco|change order|change no", t) and "change_order" not in cols:
             cols["change_order"] = c

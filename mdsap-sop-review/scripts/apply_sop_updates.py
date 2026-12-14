@@ -275,8 +275,10 @@ def verify(path, plan):
     """Re-open the written file and read back what a reviewer will check first."""
     doc = docx.Document(path)
     new = norm(str(plan["new_revision"]))
-    revs = set()
+    revs = set()  # headers only: a footer may carry the template's own revision
     for kind, _, part in sx.header_footer_parts(doc):
+        if kind != "header":
+            continue
         text = "\n".join(sx.para_text(p) for p in sx.part_paragraphs(part))
         revs |= {m.group(2) for m in sx.REV_RE.finditer(text)}
     hist = sx.find_revision_history(doc)
@@ -287,7 +289,7 @@ def verify(path, plan):
         vals = [r[cols["revision"]] for r in rows if norm(r[cols["revision"]])]
         latest = max(vals, key=sx.rev_sort_key) if vals else None
     ok = (not revs or revs == {new}) and (latest is None or norm(latest) == new or plan.get("skip_revision_history"))
-    return ok, f"header/footer revisions {sorted(revs) or 'not readable as text'}, history latest {latest!r}, expected {new!r}"
+    return ok, f"header revisions {sorted(revs) or 'not readable as text'}, history latest {latest!r}, expected {new!r}"
 
 
 def main():
