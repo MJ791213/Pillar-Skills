@@ -1,0 +1,7 @@
+{
+  "name": "mdsap-sop-review",
+  "description": "MDSAP auditor for Pillar Biosciences SOPs and work instructions: gap review against the MDSAP Audit Approach (MDSAP AU P0002.011) with proposed wording, and, after the reviewer approves, an updated .docx (content, revision history, header revision) as a redline and a clean copy.",
+  "version": "1.0.0",
+  "author": { "name": "Pillar Biosciences Quality" },
+  "keywords": ["mdsap", "iso-13485", "sop", "gap-analysis", "document-control"]
+}

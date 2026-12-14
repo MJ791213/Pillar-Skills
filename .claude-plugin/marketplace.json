@@ -1,0 +1,16 @@
+{
+  "name": "pillar-skills",
+  "owner": {
+    "name": "Pillar Biosciences Quality"
+  },
+  "metadata": {
+    "description": "Claude plugins for Pillar Biosciences quality and document-control work."
+  },
+  "plugins": [
+    {
+      "name": "mdsap-sop-review",
+      "source": "./plugins/mdsap-sop-review",
+      "description": "MDSAP gap review and controlled update of SOPs and work instructions."
+    }
+  ]
+}
