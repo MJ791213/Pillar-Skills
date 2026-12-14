@@ -34,7 +34,9 @@ changes.json
     {"finding": "G-03", "op": "add_row", "block": "b7", "after_row": 3, "values": ["a", "b"]}
   ]
 }
-"like" names the paragraph whose formatting (style, numbering, indent) new paragraphs
+Row and column numbers count from 0 and refer to the source file, even after other
+edits in the same plan have added rows. Two rows added after the same row end up in
+reverse plan order. "like" names the paragraph whose formatting (style, numbering, indent) new paragraphs
 copy; it defaults to the anchor block when that is a paragraph.
 """
 import argparse
@@ -96,8 +98,14 @@ def apply_edits(doc, plan, tk, log):
             raise PlanError(f"{bid} is a {sx.block_kind(el)}; this operation needs {' or '.join(kinds)}")
         return el
 
+    # row numbers in the plan refer to the source file, whatever rows earlier edits added
+    source_rows = {i: el.findall(sx.W_TR) for i, el in enumerate(blocks) if el.tag == sx.W_TBL}
+
+    def rows_of(tbl):
+        return source_rows[blocks.index(tbl)]
+
     def cell(tbl, e, what):
-        rows = tbl.findall(sx.W_TR)
+        rows = rows_of(tbl)
         try:
             return rows[e["row"]].findall(sx.W_TC)[e["col"]]
         except (IndexError, KeyError):
@@ -150,7 +158,7 @@ def apply_edits(doc, plan, tk, log):
             sx.set_cell_text(tc, e["text"], tk)
         elif op == "add_row":
             el = block(bid, ("table",))
-            rows = el.findall(sx.W_TR)
+            rows = rows_of(el)
             after = e.get("after_row", len(rows) - 1)
             if not 0 <= after < len(rows):
                 raise PlanError(f"{what}: after_row {after} is outside the table")

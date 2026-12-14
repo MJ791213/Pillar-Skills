@@ -162,7 +162,8 @@ def _run_text(r):
 
 
 def _only_text(r):
-    return all(c.tag in (W_T, qn("w:rPr")) for c in r)
+    # lastRenderedPageBreak is a layout hint Word rewrites on save, not content
+    return all(c.tag in (W_T, qn("w:rPr"), qn("w:lastRenderedPageBreak")) for c in r)
 
 
 def make_run(text, rpr=None):
@@ -220,6 +221,8 @@ def _split_run(r, at):
     """Split a text-only run at character offset; returns (left, right)."""
     text = _run_text(r)
     right = copy.deepcopy(r)
+    for hint in right.findall(qn("w:lastRenderedPageBreak")):
+        right.remove(hint)
     for run, part in ((r, text[:at]), (right, text[at:])):
         for t in run.findall(W_T):
             run.remove(t)
