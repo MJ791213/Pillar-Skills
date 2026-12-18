@@ -11,6 +11,11 @@
       "name": "mdsap-sop-review",
       "source": "./plugins/mdsap-sop-review",
       "description": "MDSAP gap review and controlled update of SOPs and work instructions."
+    },
+    {
+      "name": "per-ruo-change-order-reviewer",
+      "source": "./plugins/per-ruo-change-order-reviewer",
+      "description": "Fills in the PER (RUO Change Order) and reviews the documents it releases, with an annotated copy."
     }
   ]
 }

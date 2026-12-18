@@ -1,0 +1,48 @@
+{
+  "schema": "document-conventions/1",
+  "company": "Pillar Biosciences",
+  "confirmed": "2026-12-10",
+  "confirmed_how": "Confirmed by Pillar QA and read from a published work instruction on Doc. Template Form-0001 Rev. 10. Update this file when the template is revised: FTR-3 fails any other revision of Form-0001.",
+  "eqms": "Qualtrax",
+  "document_ids": {
+    "patterns": [
+      "WI-7.4.3-01, QM-4.2.2-01, FM-4.2.4-02 (type prefix, QMS clause, sequence number)",
+      "Form-0001, FORM-0255, Form 0344 (forms and templates)",
+      "DES-0028, SRS-219, LB-0669, TP-0011 (prefix and number)"
+    ]
+  },
+  "file_name": {
+    "pattern": "<document id> - <TITLE>",
+    "example": "WI-7.4.3-01 - VERIFICATION OF PURCHASED PRODUCT.docx",
+    "carries_revision": false,
+    "equals_header_title": true
+  },
+  "header": {
+    "title_is_file_name": true,
+    "title_property": "##TITLE##",
+    "number_property": "##NUMBER##",
+    "revision_property": "##REVISION##",
+    "revision": "major only",
+    "page_x_of_y": true,
+    "title_on_page_1": false,
+    "effective_date_in_document": false
+  },
+  "footer": {
+    "required": true,
+    "controlled_copy_statement": "Distributed Electronically Hardcopy is Uncontrolled",
+    "template": {"id": "Form-0001", "revision": "10", "used_for": "Word documents"},
+    "other_templates": [
+      {"id": "Form-0002", "revision": "1", "used_for": "Excel logs and forms"}
+    ]
+  },
+  "revision_history": {
+    "columns": ["Rev", "Description", "Date", "Name"],
+    "change_order_column": false,
+    "numbering_of_cited_sections": "the revision the entry describes"
+  },
+  "markets": {
+    "primary": ["US", "EU"],
+    "other": "Japan and other regions for some products, at present mainly investigational use only (IUO) and research use only (RUO) products",
+    "rule": "Check US and EU requirements for every document. Check another region only when the document itself names it; do not add a requirement for a market the document does not name."
+  }
+}
