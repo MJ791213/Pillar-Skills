@@ -1,0 +1,17 @@
+{
+  "name": "per-ruo-change-order-reviewer",
+  "description": "QA/RA expert and QA Document Specialist for Pillar's PER (RUO Change Order): fills in the PER form (Title, Associations, Description, Effective From / To dates, Q1-Q8) from the documents to be released, reviews each document (file title vs header, header revision vs revision history, listed updates vs content, old vs new revision, internal conflicts, out-of-date regulatory requirements), and returns an annotated copy with revision history errors in red and Claude recommendations in orange.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Pillar Biosciences Quality"
+  },
+  "keywords": [
+    "per",
+    "ruo",
+    "change-order",
+    "document-control",
+    "revision-history",
+    "qa",
+    "ra"
+  ]
+}

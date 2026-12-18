@@ -1,0 +1,131 @@
+{
+  "schema": "regulatory-watchlist/1",
+  "note": "Wording and editions that are often out of date in RUO product documents. This is a prompt list kept by the skill, not a controlled list. Every hit is a candidate: confirm it against Pillar's standards log (FM-4.2.4-02) or the publisher before recommending a change.",
+  "last_reviewed": "2026-12-18",
+  "entries": [
+    {
+      "id": "QMSR-SECTIONS",
+      "pattern": "(?i)\\b21\\s*CFR\\s*(?:Part\\s*)?820\\.(?!(?:1|3|7|10|15|35|45)(?!\\d))\\d+",
+      "issue": "Cites a section of the former Quality System Regulation. The Quality Management System Regulation (QMSR) took effect on 2 February 2026; 21 CFR Part 820 now incorporates ISO 13485:2016 by reference and keeps only 820.1, 820.3, 820.7, 820.10, 820.15, 820.35 and 820.45.",
+      "recommend": "Cite 21 CFR 820.10 with the ISO 13485:2016 clause that carries the requirement (for example 4.2.4 control of documents, 7.3 design and development, 7.5.1 production controls).",
+      "confidence": "high"
+    },
+    {
+      "id": "QSR-NAME",
+      "pattern": "(?i)\\bquality system regulation\\b|\\bQS regulation\\b|\\bQSR\\b",
+      "issue": "Names the former Quality System Regulation. Since 2 February 2026 the regulation is the Quality Management System Regulation (QMSR).",
+      "recommend": "Replace with 'Quality Management System Regulation (QMSR), 21 CFR Part 820', if the statement is about the current requirement and not a historical record.",
+      "confidence": "high"
+    },
+    {
+      "id": "QSR-RECORD-TERMS",
+      "pattern": "\\bDevice Master Record\\b|\\bDMR\\b|\\bDesign History File\\b|\\bDHF\\b|\\bDevice History Record\\b|\\bDHR\\b",
+      "issue": "DMR, DHF and DHR are terms of the former Quality System Regulation. The QMSR does not define them; ISO 13485:2016 clause 4.2.3 uses 'medical device file'. A company may keep the terms internally.",
+      "recommend": "Confirm against Pillar's quality manual which term is in use. Change only if Pillar has moved to the ISO 13485 terms. (The PER form itself still says DMR in Q3.)",
+      "confidence": "medium"
+    },
+    {
+      "id": "IVDD",
+      "pattern": "98/79/EC|\\bIVDD\\b|In Vitro Diagnostic(?: Medical Devices?)? Directive",
+      "issue": "Directive 98/79/EC (IVDD) was repealed by Regulation (EU) 2017/746 (IVDR), which has applied since 26 May 2022. Legacy-device transition periods were extended by Regulation (EU) 2024/1860.",
+      "recommend": "Cite Regulation (EU) 2017/746 unless the statement is about a legacy device's certificate or is historical. Research-use-only products are outside the IVDR (Article 1(3)(a)).",
+      "confidence": "high"
+    },
+    {
+      "id": "MDD",
+      "pattern": "93/42/EEC|\\bMDD\\b|Medical Devices? Directive",
+      "issue": "Directive 93/42/EEC (MDD) was repealed by Regulation (EU) 2017/745 (MDR).",
+      "recommend": "Cite Regulation (EU) 2017/745 unless the statement is historical.",
+      "confidence": "high"
+    },
+    {
+      "id": "ISO13485-OLD",
+      "pattern": "(?i)ISO\\s*13485\\s*:\\s*(?:1996|2003|2012)",
+      "issue": "Superseded edition. The current edition is ISO 13485:2016 (in the EU, EN ISO 13485:2016+A11:2021).",
+      "recommend": "Update to ISO 13485:2016.",
+      "confidence": "high"
+    },
+    {
+      "id": "ISO14971-OLD",
+      "pattern": "(?i)ISO\\s*14971\\s*:\\s*(?:2000|2007|2009|2012)",
+      "issue": "Superseded edition. The current edition is ISO 14971:2019 (in the EU, EN ISO 14971:2019+A11:2021).",
+      "recommend": "Update to ISO 14971:2019.",
+      "confidence": "high"
+    },
+    {
+      "id": "ISO15223-OLD",
+      "pattern": "(?i)ISO\\s*15223-1\\s*:\\s*(?:2007|2012|2016)",
+      "issue": "Superseded edition. The current edition is ISO 15223-1:2021; an Amendment 1 was issued in 2025.",
+      "recommend": "Update to ISO 15223-1:2021 and confirm whether Pillar's standards log lists the 2025 amendment.",
+      "confidence": "medium"
+    },
+    {
+      "id": "ISO18113-OLD",
+      "pattern": "(?i)ISO\\s*18113-[1-5]\\s*:\\s*(?:2009|2011)",
+      "issue": "Superseded edition. The ISO 18113 series (information supplied by the manufacturer of IVDs) was reissued in 2022.",
+      "recommend": "Update to the 2022 edition of the part cited.",
+      "confidence": "high"
+    },
+    {
+      "id": "ISO9001-OLD",
+      "pattern": "(?i)ISO\\s*9001\\s*:\\s*(?:1994|2000|2008)",
+      "issue": "Superseded edition. ISO 9001:2015 replaced it; a further revision was in preparation for 2026.",
+      "recommend": "Update to the edition on Pillar's standards log.",
+      "confidence": "medium"
+    },
+    {
+      "id": "ISO17025-OLD",
+      "pattern": "(?i)ISO(?:/IEC)?\\s*17025\\s*:\\s*(?:1999|2005)",
+      "issue": "Superseded edition. The current edition is ISO/IEC 17025:2017.",
+      "recommend": "Update to ISO/IEC 17025:2017.",
+      "confidence": "high"
+    },
+    {
+      "id": "ISO15189-OLD",
+      "pattern": "(?i)ISO\\s*15189\\s*:\\s*(?:2003|2007|2012)",
+      "issue": "Superseded edition. The current edition is ISO 15189:2022.",
+      "recommend": "Update to ISO 15189:2022.",
+      "confidence": "high"
+    },
+    {
+      "id": "ISO17511-OLD",
+      "pattern": "(?i)ISO\\s*17511\\s*:\\s*2003",
+      "issue": "Superseded edition. The current edition is ISO 17511:2020.",
+      "recommend": "Update to ISO 17511:2020.",
+      "confidence": "high"
+    },
+    {
+      "id": "IEC62304-NO-AMD",
+      "pattern": "(?i)IEC\\s*62304\\s*:\\s*2006(?!\\s*(?:\\+|/)\\s*A)",
+      "issue": "IEC 62304:2006 was amended in 2015 (IEC 62304:2006+AMD1:2015).",
+      "recommend": "Cite IEC 62304:2006+AMD1:2015 if the amended edition is the one Pillar works to.",
+      "confidence": "high"
+    },
+    {
+      "id": "IEC62366-OLD",
+      "pattern": "(?i)IEC\\s*62366\\s*:\\s*2007|IEC\\s*62366-1\\s*:\\s*2015(?!\\s*(?:\\+|/)\\s*A)",
+      "issue": "IEC 62366:2007 was replaced by IEC 62366-1:2015, which was amended in 2020 (IEC 62366-1:2015+AMD1:2020).",
+      "recommend": "Cite IEC 62366-1:2015+AMD1:2020 if the amended edition is the one Pillar works to.",
+      "confidence": "high"
+    },
+    {
+      "id": "CLSI-OLD",
+      "pattern": "(?i)\\bEP0?5-A2?\\b|\\bEP17-A\\b(?!2)|\\bEP0?7-A2?\\b|\\bEP0?6-A\\b|\\bEP0?9-A[23]?\\b|\\bEP12-A2?\\b|\\bEP25-A\\b",
+      "issue": "Superseded CLSI edition. Current editions as known to the skill: EP05-A3 (2014), EP17-A2 (2012), EP07 3rd ed. (2018), EP06 2nd ed. (2020), EP09c 3rd ed. (2018), EP12 3rd ed. (2023), EP25 2nd ed. (2023).",
+      "recommend": "Update to the edition on Pillar's standards log. If the study was run to the older edition, the report keeps it and the citation is historical.",
+      "confidence": "medium"
+    },
+    {
+      "id": "HAZCOM-2012",
+      "pattern": "(?i)HazCom\\s*2012|HCS\\s*2012|GHS\\s*Rev(?:ision)?\\.?\\s*3\\b",
+      "issue": "OSHA revised the Hazard Communication Standard (29 CFR 1910.1200) in May 2024 to align with GHS Revision 7, with phased compliance dates.",
+      "recommend": "Confirm the hazard classification, label elements and SDS references against the 2024 standard.",
+      "confidence": "medium"
+    }
+  ],
+  "ruo": {
+    "required_statement": "For Research Use Only. Not for use in diagnostic procedures.",
+    "basis": "21 CFR 809.10(c)(2)(i); FDA guidance 'Distribution of In Vitro Diagnostic Products Labeled for Research Use Only or Investigational Use Only' (November 2013).",
+    "claims_language": "(?i)\\bdiagnos(?:e|es|ed|is|ing|tic|tics)\\b|\\bprognos(?:is|tic)\\b|\\bclinical (?:decision|utility|sensitivity|specificity|validity|performance|use|management|diagnos\\w+)|\\bpatient (?:management|care|result|report|treatment)|\\btreatment (?:decision|selection)|\\btherapy selection\\b|\\bcompanion diagnostic\\b|\\bscreening (?:test|of patients)|\\bfor in vitro diagnostic use\\b|\\bCE[- ]IVD\\b|\\binvestigational use only\\b"
+  }
+}
